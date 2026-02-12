@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cadastro - Avançado</title>
+    <!-- CSS Separado -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-database logo-icon"></i>
+                <h1>Smart Tecnologia</h1>
+            </div>
+            <!-- Botão de notificações será adicionado pelo JavaScript -->
+        </div>
+    </header>
+
+    <nav class="menu container">
+        <ul>
+            <li class="active" data-tab="dashboard"><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li data-tab="clients"><a href="#"><i class="fas fa-users"></i> Clientes</a></li>
+            <li data-tab="products"><a href="#"><i class="fas fa-box"></i> Produtos</a></li>
+            <li data-tab="sales"><a href="#"><i class="fas fa-shopping-cart"></i> Vendas</a></li>
+            <li data-tab="reports"><a href="#"><i class="fas fa-chart-bar"></i> Relatórios</a></li>
+            <li data-tab="import-export"><a href="#"><i class="fas fa-exchange-alt"></i> Importar/Exportar</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- Dashboard -->
+        <section id="dashboard" class="tab-content active">
+            <div class="dashboard-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total de Clientes</h3>
+                        <p class="value" id="client-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total de Produtos</h3>
+                        <p class="value" id="product-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total de Vendas</h3>
+                        <p class="value" id="sale-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Receita Total</h3>
+                        <p class="value" id="revenue-total">R$ 0,00</p>
+                    </div>
+                </div>
+
+                <div class="grid-2-col">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Vendas Recentes</h2>
+                        </div>
+                        <div class="card-body">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Cliente</th>
+                                        <th>Data</th>
+                                        <th>Valor</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-sales-body">
+                                    <!-- Preenchido pelo JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Estoque Baixo</h2>
+                        </div>
+                        <div class="card-body">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Produto</th>
+                                        <th>Estoque</th>
+                                        <th>Categoria</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stock-body">
+                                    <!-- Preenchido pelo JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estatísticas Avançadas serão adicionadas aqui pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- Clientes -->
+        <section id="clients" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Clientes</h2>
+                    <button id="add-client-btn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Novo Cliente
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="search-box mb-2">
+                        <input type="text" id="search-client" class="form-control" placeholder="Buscar cliente...">
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Email</th>
+                                    <th>Telefone</th>
+                                    <th>Cidade</th>
+                                    <th>Data Cadastro</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="client-table-body">
+                                <!-- Preenchido pelo JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produtos -->
+        <section id="products" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Produtos</h2>
+                    <button id="add-product-btn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Novo Produto
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="search-box mb-2">
+                        <input type="text" id="search-product" class="form-control" placeholder="Buscar produto...">
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nome</th>
+                                    <th>Categoria</th>
+                                    <th>Preço</th>
+                                    <th>Estoque</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="product-table-body">
+                                <!-- Preenchido pelo JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vendas -->
+        <section id="sales" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Vendas</h2>
+                    <button id="add-sale-btn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Nova Venda
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="search-box mb-2">
+                        <input type="text" id="search-sale" class="form-control" placeholder="Buscar venda...">
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Cliente</th>
+                                    <th>Data</th>
+                                    <th>Itens</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sale-table-body">
+                                <!-- Preenchido pelo JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Relatórios -->
+        <section id="reports" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Relatórios</h2>
+                </div>
+               <div class="card-body">
+    <div class="report-options">
+        <!-- Label para acessibilidade -->
+        <label for="report-type" class="form-label">Tipo de Relatório</label>
+        <select id="report-type" class="form-control">
+            <option value="sales">Vendas por Período</option>
+            <option value="products">Produtos Mais Vendidos</option>
+            <option value="clients">Clientes Mais Ativos</option>
+            <option value="revenue">Receita Mensal</option>
+        </select>
+        <!-- Botão com type="button" para evitar submit acidental -->
+        <button id="generate-report" class="btn btn-primary mt-2" type="button">
+            <i class="fas fa-chart-bar"></i> Gerar Relatório
+        </button>
+    </div>
+</div>
+                    
+                    <div class="report-container">
+                        <div class="chart-container">
+                            <canvas id="reportChart"></canvas>
+                        </div>
+                        <div class="summary-container">
+                            <h3>Resumo</h3>
+                            <div id="report-summary-content">
+                                <!-- Preenchido pelo JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Importar/Exportar -->
+        <section id="import-export" class="tab-content">
+            <div class="import-export-container">
+                <div class="import-export-card">
+                    <h3>Importar Dados</h3>
+                    <p>Selecione o tipo de dados e faça upload do arquivo (JSON ou CSV):</p>
+                    
+                    <div class="import-export-options">
+                        <button class="btn btn-secondary import-btn" data-type="clients">
+                            <i class="fas fa-users"></i> Importar Clientes
+                        </button>
+                        <button class="btn btn-secondary import-btn" data-type="products">
+                            <i class="fas fa-box"></i> Importar Produtos
+                        </button>
+                        <button class="btn btn-secondary import-btn" data-type="sales">
+                            <i class="fas fa-shopping-cart"></i> Importar Vendas
+                        </button>
+                        
+                        <input type="file" id="file-input" accept=".json,.csv" style="display: none;">
+                        <button id="browse-btn" class="btn btn-primary">
+                            <i class="fas fa-folder-open"></i> Procurar Arquivo
+                        </button>
+                    </div>
+                    
+                    <div id="import-preview" style="display: none; margin-top: 20px;">
+                        <h4>Pré-visualização dos Dados</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead id="preview-head"></thead>
+                                <tbody id="preview-body"></tbody>
+                            </table>
+                        </div>
+                        <div class="modal-footer">
+                            <button id="cancel-import" class="btn btn-secondary">Cancelar</button>
+                            <button id="confirm-import" class="btn btn-primary">Confirmar Importação</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="import-export-card">
+                    <h3>Exportar Dados</h3>
+                    <p>Exporte dados em diferentes formatos:</p>
+                    
+                    <div class="import-export-options">
+                        <div class="btn-group">
+                            <button class="btn btn-export" data-type="clients" data-format="csv">
+                                <i class="fas fa-file-csv"></i> Clientes (CSV)
+                            </button>
+                            <button class="btn btn-export" data-type="clients" data-format="json">
+                                <i class="fas fa-file-code"></i> Clientes (JSON)
+                            </button>
+                        </div>
+                        
+                        <div class="btn-group">
+                            <button class="btn btn-export" data-type="products" data-format="csv">
+                                <i class="fas fa-file-csv"></i> Produtos (CSV)
+                            </button>
+                            <button class="btn btn-export" data-type="products" data-format="json">
+                                <i class="fas fa-file-code"></i> Produtos (JSON)
+                            </button>
+                        </div>
+                        
+                        <div class="btn-group">
+                            <button class="btn btn-export" data-type="sales" data-format="csv">
+                                <i class="fas fa-file-csv"></i> Vendas (CSV)
+                            </button>
+                            <button class="btn btn-export" data-type="sales" data-format="json">
+                                <i class="fas fa-file-code"></i> Vendas (JSON)
+                            </button>
+                        </div>
+                        
+                        <button id="export-all-btn" class="btn btn-primary">
+                            <i class="fas fa-download"></i> Fazer Backup Completo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para cadastro/edição -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Cadastrar</h2>
+                <button class="close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="modal-form">
+                    <!-- Formulário será preenchido dinamicamente -->
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-btn" class="btn btn-secondary">Cancelar</button>
+                <button id="save-btn" class="btn btn-primary">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Separado -->
+    <script src="script.js"></script>
+</body>
+</html>
